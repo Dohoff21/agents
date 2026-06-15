@@ -63,7 +63,7 @@ AI_MAX_TOKENS = 4000
 
 # Import model factory with proper path handling
 import sys
-sys.path.append('/Users/md/Dropbox/dev/github/moon-dev-ai-agents-for-trading')
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
 
 try:
     from src.models import model_factory
@@ -186,6 +186,14 @@ STRATEGY_DETAILS:
 Remember: The name must be UNIQUE and SPECIFIC to this strategy's approach!
 """
 
+# OHLCV sample data path for generated backtests (override with the RBI_DATA_PATH env var)
+import os as _os
+from pathlib import Path as _Path
+BACKTEST_DATA_PATH = _os.getenv(
+    "RBI_DATA_PATH",
+    str(_Path(__file__).resolve().parent.parent / "data" / "rbi" / "BTC-USD-15m.csv"),
+)
+
 BACKTEST_PROMPT = """
 You are Moon Dev's Backtest AI 🌙 ONLY SEND BACK CODE, NO OTHER TEXT.
 Create a backtesting.py implementation for the strategy.
@@ -242,7 +250,7 @@ RISK MANAGEMENT:
 
 If you need indicators use TA lib or pandas TA. 
 
-Use this data path: /Users/md/Dropbox/dev/github/moon-dev-ai-agents-for-trading/src/data/rbi/BTC-USD-15m.csv
+Use this data path: """ + BACKTEST_DATA_PATH + """
 the above data head looks like below
 datetime, open, high, low, close, volume,
 2023-01-01 00:00:00, 16531.83, 16532.69, 16509.11, 16510.82, 231.05338022,

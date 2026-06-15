@@ -17,6 +17,7 @@ src/data/execution_results/
 src/data/charts/
 src/data/ohlcv/
 src/data/coingecko_results/
+src/data/copybot/
 src/data/*.csv
 !src/data/rbi/ideas.txt
 

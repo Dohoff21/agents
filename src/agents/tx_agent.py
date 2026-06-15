@@ -55,9 +55,10 @@ TRANSACTION_EMOJIS = [
 ]
 
 # Sound effects paths
+_SOUNDS_DIR = Path(__file__).resolve().parent.parent / "data" / "sounds"
 SOUND_EFFECTS = [
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/crack1.wav",
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/golfhit25.MP3"
+    str(_SOUNDS_DIR / "crack1.wav"),
+    str(_SOUNDS_DIR / "golfhit25.MP3"),
 ]
 
 class TxScanner:

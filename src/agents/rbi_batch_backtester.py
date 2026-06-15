@@ -25,9 +25,7 @@ from src.agents.backtest_runner import run_backtest_in_conda, save_results
 
 # ==== CONFIG ====
 # Target research folder (can be overridden via CLI argument)
-DEFAULT_RESEARCH_DIR = Path(
-    "/Users/md/Dropbox/dev/github/moon-dev-ai-agents-for-trading/src/data/rbi/03_14_2025/research"
-)
+DEFAULT_RESEARCH_DIR = Path(__file__).resolve().parent.parent / "data" / "rbi"
 
 # Output subfolder name under the research directory
 OUTPUT_SUBDIR_NAME = "GPT-5"

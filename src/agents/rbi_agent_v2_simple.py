@@ -87,6 +87,14 @@ STRATEGY_DETAILS:
 Remember: The name must be UNIQUE and SPECIFIC to this strategy's approach!
 """
 
+# OHLCV sample data path for generated backtests (override with the RBI_DATA_PATH env var)
+import os as _os
+from pathlib import Path as _Path
+BACKTEST_DATA_PATH = _os.getenv(
+    "RBI_DATA_PATH",
+    str(_Path(__file__).resolve().parent.parent / "data" / "rbi" / "BTC-USD-15m.csv"),
+)
+
 BACKTEST_PROMPT = """
 You are Moon Dev's Backtest AI 🌙 ONLY SEND BACK CODE, NO OTHER TEXT.
 Create a backtesting.py implementation for the strategy.
@@ -99,7 +107,7 @@ Include:
 5. your size should be 1,000,000
 6. If you need indicators use TA lib or pandas TA.
 
-Use this data path: /Users/md/Dropbox/dev/github/moon-dev-ai-agents-for-trading/src/data/rbi/BTC-USD-15m.csv
+Use this data path: """ + BACKTEST_DATA_PATH + """
 
 FOR THE PYTHON BACKTESTING LIBRARY USE BACKTESTING.PY AND SEND BACK ONLY THE CODE, NO OTHER TEXT.
 ONLY SEND BACK CODE, NO OTHER TEXT.
