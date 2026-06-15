@@ -85,3 +85,18 @@ errors without changing logic). Outputs land in date-stamped folders under
 
 Model selection per stage lives at the top of `src/agents/rbi_agent.py`
 (`RESEARCH_CONFIG`, `BACKTEST_CONFIG`, `PACKAGE_CONFIG`, `DEBUG_CONFIG`).
+
+## Paths & overrides
+
+All paths are repo-relative (resolved from each file's location), so the project
+runs from any checkout location. A few can be overridden via environment variable:
+
+| Variable | Used by | Default |
+| --- | --- | --- |
+| `RBI_DATA_PATH` | RBI agents — OHLCV CSV the generated backtests load | `src/data/rbi/BTC-USD-15m.csv` |
+| `COPYBOT_PORTFOLIO_PATH` | `copybot_agent` — current portfolio CSV | `src/data/copybot/current_portfolio.csv` |
+
+Drop your OHLCV sample CSV at `src/data/rbi/BTC-USD-15m.csv` (or point
+`RBI_DATA_PATH` elsewhere) before running the RBI backtests. Optional sound
+effects for `sniper_agent` / `tx_agent` go in `src/data/sounds/` and are skipped
+silently if absent.

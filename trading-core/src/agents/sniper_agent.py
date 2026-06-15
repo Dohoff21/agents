@@ -67,11 +67,12 @@ LAUNCH_EMOJIS = [
 ]
 
 # Sound effects paths
+_SOUNDS_DIR = Path(__file__).resolve().parent.parent / "data" / "sounds"
 SOUND_EFFECTS = [
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/pownew.MP3",
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/Shining.wav",
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/final_fant1.MP3",
-    "/Users/md/Dropbox/dev/github/Untitled/sounds/final_fant2.MP3"
+    str(_SOUNDS_DIR / "pownew.MP3"),
+    str(_SOUNDS_DIR / "Shining.wav"),
+    str(_SOUNDS_DIR / "final_fant1.MP3"),
+    str(_SOUNDS_DIR / "final_fant2.MP3"),
 ]
 
 class TokenScanner:
