@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Agent output data (regenerated at runtime)
+src/data/rbi/*/
+src/data/rbi_v2/
+src/data/rbi_v3/
+src/data/code_runner/
+src/data/execution_results/
+src/data/charts/
+src/data/ohlcv/
+src/data/coingecko_results/
+src/data/*.csv
+!src/data/rbi/ideas.txt
+
+# OS
+.DS_Store
