@@ -1,0 +1,2 @@
+# Add trading ideas here (one per line). YouTube URLs, PDF links, or plain text.
+# Lines starting with # are ignored.
